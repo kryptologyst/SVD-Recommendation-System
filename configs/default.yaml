@@ -1,0 +1,33 @@
+"""Default configuration for SVD++ recommendation system."""
+
+data:
+  n_users: 1000
+  n_items: 500
+  n_interactions: 10000
+  rating_range: [1.0, 5.0]
+  test_size: 0.2
+  val_size: 0.1
+  min_interactions_per_user: 5
+  split_method: "temporal"
+  random_seed: 42
+
+model:
+  embedding_dim: 50
+  reg_param: 0.01
+  n_iter: 100
+  learning_rate: 0.01
+  user_knn_k: 50
+  item_knn_k: 50
+  min_support: 5
+  random_seed: 42
+  verbose: true
+
+evaluation:
+  k_values: [5, 10, 20]
+  metrics: ["precision", "recall", "map", "ndcg", "hit_rate"]
+
+experiment:
+  experiment_name: "svd_plus_plus_experiment"
+  output_dir: "results"
+  save_model: true
+  save_predictions: true
